@@ -1,4 +1,11 @@
-import {calculateXPos, calculateYPos, calculatePosition, degreesToRadians, checkValidTime} from "../src/physics/projectileMotion";
+import {calculateXPos,
+        calculateYPos, 
+        calculatePosition, 
+        degreesToRadians, 
+        calculateMaxHeight, 
+        calculateFlightTime, 
+        calculateRange} 
+from "../src/physics/projectileMotion";
 
 import {describe, it, expect} from "vitest";
 
@@ -29,5 +36,32 @@ describe("Projectile Motion", () => {
         expect(() => calculateXPos(20, 45, -1)).toThrow();
         expect(() => calculateYPos(20, 45, -1)).toThrow();
         expect(() => calculatePosition(20, 45, -1)).toThrow();
+    });
+
+    it("should reject negative velocity", () => {
+        expect(() => calculateXPos(-20, 45, 1)).toThrow();
+        expect(() => calculateYPos(-20, 45, 1)).toThrow();
+        expect(() => calculatePosition(-20, 45, 1)).toThrow();
+    });
+
+    it("should reject launch angle outside accepted range", () => {
+        expect(() => calculateXPos(20, 180, 1)).toThrow();
+        expect(() => calculateYPos(20, -10, 1)).toThrow();
+        expect(() => calculatePosition(20, 90.1, 1)).toThrow();
+    });
+
+    it("should calculate max height of projectile", () => {
+        const result = calculateMaxHeight(20, 45);
+        expect(result).toBeCloseTo(10.19, 2);
+    });
+
+    it("should calculate total flight time of projectile", () => {
+        const result = calculateFlightTime(20, 45);
+        expect(result).toBeCloseTo(2.88, 2);
+    });
+
+    it("should calculate horizontal range of projectile", () => {
+        const result = calculateRange(20, 45);
+        expect(result).toBeCloseTo(40.77, 2);
     });
 });
