@@ -50,6 +50,24 @@ describe("Projectile Motion", () => {
         expect(() => calculatePosition(20, 90.1, 1)).toThrow();
     });
 
+    it("should reject non-finite time", () => {
+        expect(() => calculateXPos(20, 45, NaN)).toThrow();
+        expect(() => calculateXPos(20, 45, Infinity)).toThrow();
+        expect(() => calculateXPos(20, 45, -Infinity)).toThrow();
+    });
+
+    it("should reject non-finite velocity", () => {
+        expect(() => calculateXPos(NaN, 45, 1)).toThrow();
+        expect(() => calculateXPos(Infinity, 45, 1)).toThrow();
+        expect(() => calculateXPos(-Infinity, 45, 1)).toThrow();
+    });
+
+    it("should reject non-finite launch angle", () => {
+        expect(() => calculateXPos(20, NaN, 1)).toThrow();
+        expect(() => calculateXPos(20, Infinity, 1)).toThrow();
+        expect(() => calculateXPos(20, -Infinity, 1)).toThrow();
+    });
+
     it("should calculate max height of projectile", () => {
         const result = calculateMaxHeight(20, 45);
         expect(result).toBeCloseTo(10.19, 2);

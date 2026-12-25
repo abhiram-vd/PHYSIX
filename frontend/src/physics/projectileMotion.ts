@@ -6,18 +6,27 @@ export function degreesToRadians(degrees: number): number {
 }
 
 export function checkValidTime(time: number): void {
+    if(!Number.isFinite(time)){
+        throw new Error("Time must be a finite number.");
+    }
     if(time < 0) {
         throw new Error("Time cannot be negative.");
     }
 }
 
 export function checkValidVelocity(velocity: number): void {
+    if(!Number.isFinite(velocity)){
+        throw new Error("Velocity must be a finite number.");
+    }
     if(velocity < 0) {
         throw new Error("Velocity cannot be negative.");
     }
 }
 
 export function checkValidLaunchAngle(angle: number): void {
+    if(!Number.isFinite(angle)){
+        throw new Error("Angle must be a finite number.");
+    }
     if(angle < 0 || angle > 90) {
         throw new Error("Angle outside of accepted range (0°-90°).");
     }
